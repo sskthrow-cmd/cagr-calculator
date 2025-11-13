@@ -1,0 +1,67 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAGR Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px auto;
+      max-width: 400px;
+      text-align: center;
+      background: #f9fafb;
+    }
+    h1 { color: #333; }
+    input {
+      margin: 10px 0;
+      padding: 8px;
+      width: 80%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #0056b3; }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <h1>CAGR Calculator</h1>
+  <p>Compute Compound Annual Growth Rate</p>
+
+  <input type="number" id="startValue" placeholder="Starting Value" />
+  <input type="number" id="endValue" placeholder="Ending Value" />
+  <input type="number" id="years" placeholder="Number of Years" />
+  <br>
+  <button onclick="calculateCAGR()">Calculate</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function calculateCAGR() {
+      const start = parseFloat(document.getElementById("startValue").value);
+      const end = parseFloat(document.getElementById("endValue").value);
+      const years = parseFloat(document.getElementById("years").value);
+
+      if (start > 0 && end > 0 && years > 0) {
+        const cagr = (Math.pow(end / start, 1 / years) - 1) * 100;
+        document.getElementById("result").textContent = 
+          `CAGR = ${cagr.toFixed(2)}%`;
+      } else {
+        document.getElementById("result").textContent =
+          "Please enter valid numbers for all fields.";
+      }
+    }
+  </script>
+</body>
+</html>
